@@ -36,13 +36,8 @@ defmodule SoftwarePhxWeb.Layouts do
   def app(assigns) do
     ~H"""
     <.header />
-
-    <main class="container mx-auto sm:px-6 lg:px-8">
-      {render_slot(@inner_block)}
-    </main>
-
+    {render_slot(@inner_block)}
     <.footer />
-
     <.flash_group flash={@flash} />
     """
   end
@@ -110,7 +105,7 @@ defmodule SoftwarePhxWeb.Layouts do
             href="#"
             class="block px-4 py-3 rounded-lg text-[#fafafa] hover:brightness-105 bg-[#ff6a00] border border-[#ff6a00] bg-gradient-to-b from-[rgba(255,255,255,0.14)] to-transparent inline-block text-sm font-semibold tracking-wider"
           >
-            Solicitar orçamento
+            {gettext("Solicitar orçamento")}
           </a>
         </div>
       </div>

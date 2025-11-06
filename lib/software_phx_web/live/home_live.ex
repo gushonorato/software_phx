@@ -1,11 +1,155 @@
 defmodule SoftwarePhxWeb.HomeLive do
   use SoftwarePhxWeb, :live_view
 
+  @slides [
+    %{
+      img_src:
+        "https://penguinui.s3.amazonaws.com/component-assets/carousel/default-slide-1.webp",
+      img_alt: "Vibrant abstract painting with swirling blue and light pink hues on a canvas.",
+      title: "O maior portifólio do mercado.",
+      description: "Os melhores fabricantes em um só lugar.",
+      cta_url: "https://example.com",
+      cta_text: "Fale conosco"
+    },
+    %{
+      img_src:
+        "https://penguinui.s3.amazonaws.com/component-assets/carousel/default-slide-2.webp",
+      img_alt: "Vibrant abstract painting with swirling red, yellow, and pink hues on a canvas.",
+      title: "Back end developers",
+      description:
+        "Because not all superheroes wear capes, some wear headphones and stare at terminal screens",
+      cta_url: "https://example.com",
+      cta_text: "Become a Developer"
+    },
+    %{
+      img_src:
+        "https://penguinui.s3.amazonaws.com/component-assets/carousel/default-slide-3.webp",
+      img_alt: "Vibrant abstract painting with swirling blue and purple hues on a canvas.",
+      title: "Full stack developers",
+      description: "Where &quot;burnout&quot; is just a fancy term for &quot;Tuesday&quot;.",
+      cta_url: "https://example.com",
+      cta_text: "Become a Developer"
+    }
+  ]
+
   def render(assigns) do
+    assigns = assign(assigns, :slides, @slides)
+
     ~H"""
     <Layouts.app flash={@flash}>
-      <h1>Home</h1>
+      <.hero slides={@slides} />
     </Layouts.app>
+    """
+  end
+
+  defp hero(assigns) do
+    ~H"""
+    <div
+      id="hero-carousel"
+      phx-update="ignore"
+      x-data={"carousel({ slides: #{Jason.encode!(@slides)}, intervalTime: 4000 })"}
+      x-init="autoplay()"
+      x-on:mouseenter="pauseAutoplay()"
+      x-on:mouseleave="resumeAutoplay()"
+      class="relative w-full overflow-hidden h-[550px]"
+    >
+      
+    <!-- previous button -->
+      <button
+        type="button"
+        class="absolute left-5 top-1/2 z-20 flex rounded-full -translate-y-1/2 items-center justify-center bg-white/40 p-2 text-neutral-600 transition hover:bg-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black active:outline-offset-0 dark:bg-neutral-950/40 dark:text-neutral-300 dark:hover:bg-neutral-950/60 dark:focus-visible:outline-white"
+        aria-label="previous slide"
+        x-on:click="previous(); setAutoplayIntervalTime(autoplayIntervalTime)"
+      >
+        <.icon name="hero-chevron-left" class="size-5 md:size-6 pr-0.5" />
+      </button>
+      
+    <!-- next button -->
+      <button
+        type="button"
+        class="absolute right-5 top-1/2 z-20 flex rounded-full -translate-y-1/2 items-center justify-center bg-white/40 p-2 text-neutral-600 transition hover:bg-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black active:outline-offset-0 dark:bg-neutral-950/40 dark:text-neutral-300 dark:hover:bg-neutral-950/60 dark:focus-visible:outline-white"
+        aria-label="next slide"
+        x-on:click="next(); setAutoplayIntervalTime(autoplayIntervalTime)"
+      >
+        <.icon name="hero-chevron-right" class="size-5 md:size-6 pl-0.5" />
+      </button>
+      
+    <!-- Pause/Play Button -->
+      <button
+        type="button"
+        class="absolute bottom-5 right-5 z-20 rounded-full text-neutral-300 opacity-50 transition hover:opacity-80 focus-visible:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:outline-offset-0"
+        aria-label="pause carousel"
+        x-on:click="(isPaused = !isPaused), setAutoplayIntervalTime(autoplayIntervalTime)"
+        x-bind:aria-pressed="isPaused"
+      >
+        <span x-cloak x-show="!isPaused" aria-hidden="isPaused">
+          <.icon name="ri-play-circle-fill" class="size-5 md:size-6" />
+        </span>
+        <span x-cloak x-show="isPaused" aria-hidden="!isPaused">
+          <.icon name="ri-pause-circle-fill" class="size-5 md:size-6" />
+        </span>
+      </button>
+      
+    <!-- slides -->
+    <!-- Change min-h-[50svh] to your preferred height size -->
+      <div class="relative min-h-[50svh] w-full h-full">
+        <template x-for="(slide, index) in slides">
+          <div
+            x-cloak
+            x-show="currentSlideIndex == index + 1"
+            class="absolute inset-0 h-full"
+            x-transition.opacity.duration.1000ms
+          >
+            
+    <!-- Title and description -->
+            <div class="lg:px-32 lg:py-14 absolute inset-0 z-10 flex flex-col items-center justify-start gap-2 bg-linear-to-t from-neutral-950/85 to-transparent px-16 py-12 text-center gap-y-8">
+              <h3
+                class="w-full lg:w-[80%] text-balance text-2xl lg:text-6xl font-bold text-white"
+                x-text="slide.title"
+                x-bind:aria-describedby="'slide' + (index + 1) + 'Description'"
+              >
+              </h3>
+              <p
+                class="lg:w-1/2 w-full text-pretty text-sm lg:text-2xl text-neutral-300"
+                x-text="slide.description"
+                x-bind:id="'slide' + (index + 1) + 'Description'"
+              >
+              </p>
+              <button
+                type="button"
+                x-cloak
+                x-show="slide.cta_url !== null"
+                class="inline-block px-4 py-2 lg:px-6 lg:py-4 rounded-lg text-[#fafafa] hover:brightness-105 bg-[#ff6a00] border border-[#ff6a00] bg-gradient-to-b from-[rgba(255,255,255,0.14)] text-lg to-transparent font-semibold tracking-wider"
+                x-text="slide.cta_text"
+              >
+              </button>
+            </div>
+
+            <img
+              class="absolute w-full h-full inset-0 object-cover text-neutral-600 dark:text-neutral-300"
+              x-bind:src="slide.img_src"
+              x-bind:alt="slide.img_alt"
+            />
+          </div>
+        </template>
+      </div>
+      <!-- indicators -->
+      <div
+        class="absolute rounded-sm bottom-3 md:bottom-5 left-1/2 z-20 flex -translate-x-1/2 gap-4 md:gap-3 px-1.5 py-1 md:px-2"
+        role="group"
+        aria-label="slides"
+      >
+        <template x-for="(slide, index) in slides">
+          <button
+            class="size-2 rounded-full transition"
+            x-on:click="(currentSlideIndex = index + 1), setAutoplayIntervalTime(autoplayIntervalTime)"
+            x-bind:class="[currentSlideIndex === index + 1 ? 'bg-neutral-300' : 'bg-neutral-300/50']"
+            x-bind:aria-label="'slide ' + (index + 1)"
+          >
+          </button>
+        </template>
+      </div>
+    </div>
     """
   end
 end

@@ -18,6 +18,8 @@ defmodule SoftwarePhxWeb.Router do
     pipe_through :browser
 
     live "/", HomeLive
+    # To use the controller instead of LiveView, replace the line above with:
+    get "/home", HomeController, :index
   end
 
   # Other scopes may use custom stacks.
