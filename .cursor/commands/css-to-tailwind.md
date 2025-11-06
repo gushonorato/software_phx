@@ -1,0 +1,4 @@
+- Generate the appropriate Tailwind CSS utility classes based on the provided raw CSS rules.
+- Add these utility classes to the selected element.
+- Ensure the utility classes are compatible with Tailwind CSS version 4.1.
+- Do not apply redundant styles that are already inherited.
