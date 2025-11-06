@@ -443,6 +443,16 @@ defmodule SoftwarePhxWeb.CoreComponents do
     """
   end
 
+  def icon(%{name: "ri-" <> name} = assigns) do
+    assigns = assign(assigns, name: name)
+
+    ~H"""
+    <span class={[@class, "inline-block"]}>
+      <RemixIcons.icon name={@name} />
+    </span>
+    """
+  end
+
   ## JS Commands
 
   def show(js \\ %JS{}, selector) do

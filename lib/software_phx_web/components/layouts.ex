@@ -74,16 +74,38 @@ defmodule SoftwarePhxWeb.Layouts do
           </div>
           <nav>
             <ul class="flex gap-8 text-[#fefefe]">
-              <li><a href="#">Produtos</a></li>
-              <li><a href="#">Serviços</a></li>
-              <li><a href="#">Fabricantes</a></li>
+              <li>
+                <a href="#" class="flex items-center gap-2">
+                  Produtos <.icon name="ri-arrow-down-s-line" class="size-5" />
+                </a>
+              </li>
+              <li>
+                <a href="#" class="flex items-center gap-2">
+                  Serviços <.icon name="ri-arrow-down-s-line" class="size-5" />
+                </a>
+              </li>
+              <li>
+                <a href="#" class="flex items-center gap-2">
+                  Fabricantes <.icon name="ri-arrow-down-s-line" class="size-5" />
+                </a>
+              </li>
             </ul>
           </nav>
-          <input
-            type="text"
-            placeholder="Buscar"
-            class="w-[300px] h-[40px] rounded-full border border-[#3d3d3d] px-4 py-2"
-          />
+          <div class="relative flex w-full max-w-xs flex-col gap-1 text-[#271102]">
+            <.icon
+              name="ri-search-line"
+              class="absolute left-2.5 top-1/2 size-5 -translate-y-1/2 text-[#ff6a00]"
+            />
+            <input
+              type="search"
+              class="w-full rounded-full border border-neutral-300 bg-neutral-50 py-3 pl-10 pr-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff6a00]"
+              name="search"
+              placeholder={gettext("Pesquise o software, produto ou serviço...")}
+              aria-label="search"
+              autocomplete="off"
+            />
+          </div>
+
           <a
             href="#"
             class="block px-4 py-3 rounded-lg text-[#fafafa] hover:brightness-105 bg-[#ff6a00] border border-[#ff6a00] bg-gradient-to-b from-[rgba(255,255,255,0.14)] to-transparent inline-block text-sm font-semibold tracking-wider"
