@@ -32,14 +32,48 @@ defmodule SoftwarePhxWeb.HomeLive do
     }
   ]
 
+  @testimonials [
+    %{
+      text:
+        "Excelente o atendimento da Software.com.br, desde o primeiro contato até a efetivação da minha compra. Com certeza será minha referência para futuras cotações/aquisições de software.",
+      name: "Alexandre Canevazzi",
+      title: "Diretor, Alex Shoes"
+    },
+    %{
+      text:
+        "Indico fortemente a Software.com.br! Sempre que precisei, fui bem atendido. E Parabéns pelo novo site, muito mais dinâmico e fácil de navegar!",
+      name: "Juliano Simões",
+      title: "Gerente de Compras, Spazio Escritórios"
+    },
+    %{
+      text:
+        "O Pitstop foi uma aquisição importantíssima para a gráfica. O processo de compra com a Software.com.br foi muito rápido! Produto imprescindível para garantir a qualidade dos nossos serviços!",
+      name: "Wilson Moreira Jr",
+      title: "VP de Marketing, Gráfica Águia"
+    },
+    %{
+      text:
+        "Encontrei uma burocracia muito menor na compra de software através da Software.com.br. O processo foi ágil e eficiente, superando minhas expectativas.",
+      name: "Daniel",
+      title: "Gerente de TI"
+    },
+    %{
+      text:
+        "A Software.com.br facilitou muito nossa aquisição de licenças. Recomendo para qualquer empresa que precise de software de qualidade.",
+      name: "Maria Silva",
+      title: "Diretora de Operações"
+    }
+  ]
+
   def render(assigns) do
     assigns = assign(assigns, :slides, @slides)
+    assigns = assign(assigns, :testimonials, @testimonials)
 
     ~H"""
     <Layouts.app flash={@flash}>
       <.hero slides={@slides} />
       <.section_solutions />
-      <.section_testimonials />
+      <.section_testimonials testimonials={@testimonials} />
       <.section_events />
     </Layouts.app>
     """
@@ -182,7 +216,83 @@ defmodule SoftwarePhxWeb.HomeLive do
           )}
         </:description>
       </.section_heading>
+
+      <div
+        id="testimonials-carousel"
+        class="swiper testimonials-swiper mt-12"
+        phx-hook=".SwiperTestimonials"
+        phx-update="ignore"
+      >
+        <div class="swiper-wrapper">
+          <%= for testimonial <- @testimonials do %>
+            <div class="swiper-slide">
+              <div class="bg-white rounded-lg border border-gray-200 shadow p-6 md:p-8 h-full flex flex-col">
+                <p class="text-gray-500 text-sm mb-6 flex-grow">
+                  {testimonial.text}
+                </p>
+                <div>
+                  <p class="font-semibold text-gray-900 text-sm mb-1">
+                    {testimonial.name}
+                  </p>
+                  <p class="text-gray-500 text-sm">
+                    {testimonial.title}
+                  </p>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+        <div class="swiper-pagination mt-8"></div>
+      </div>
     </div>
+
+    <script :type={Phoenix.LiveView.ColocatedHook} name=".SwiperTestimonials">
+      import Swiper from "swiper"
+      import { Pagination, Autoplay } from "swiper/modules"
+
+      export default {
+        mounted() {
+          this.swiper = new Swiper(this.el, {
+            modules: [Pagination, Autoplay],
+            slidesPerView: 1.2,
+            slidesPerGroup: 1,
+            spaceBetween: 24,
+            centeredSlides: false,
+            autoplay: {
+              delay: 4000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true
+            },
+            pagination: {
+              el: this.el.querySelector(".swiper-pagination"),
+              clickable: true
+            },
+            breakpoints: {
+              640: {
+                slidesPerView: 2.2,
+                slidesPerGroup: 2,
+                spaceBetween: 24
+              },
+              1024: {
+                slidesPerView: 3.2,
+                slidesPerGroup: 3,
+                spaceBetween: 32
+              }
+            }
+          })
+        },
+        updated() {
+          if (this.swiper) {
+            this.swiper.update()
+          }
+        },
+        destroyed() {
+          if (this.swiper) {
+            this.swiper.destroy(true, true)
+          }
+        }
+      }
+    </script>
     """
   end
 

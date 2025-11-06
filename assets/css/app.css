@@ -26,4 +26,51 @@
   display: contents
 }
 
+/* Import Swiper styles */
+@import "swiper/css";
+@import "swiper/css/pagination";
+@import "swiper/css/autoplay";
+
+/* Custom Swiper testimonials styling */
+.testimonials-swiper {
+  padding-bottom: 2rem;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.testimonials-swiper .swiper-wrapper {
+  align-items: stretch;
+}
+
+.testimonials-swiper .swiper-slide {
+  height: auto;
+}
+
+.testimonials-swiper .swiper-pagination {
+  position: relative;
+  bottom: 0;
+  margin-top: 2rem;
+}
+
+.testimonials-swiper .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background: rgba(242, 108, 13, 0.3);
+  opacity: 1;
+  transition: all 0.3s ease;
+  margin: 0 4px;
+}
+
+.testimonials-swiper .swiper-pagination-bullet-active {
+  background: #f26c0d;
+  width: 12px;
+  height: 12px;
+}
+
+.testimonials-swiper .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  background: #f26c0d;
+  width: 12px;
+  height: 12px;
+}
+
 /* This file is for your main application CSS */

@@ -33,12 +33,13 @@ Alpine.start()
 // Import carousel after Alpine is set up but before it starts
 import "./penguin_ui/carousel.js"
 
-
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
 const liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
   params: { _csrf_token: csrfToken },
-  hooks: { ...colocatedHooks },
+  hooks: {
+    ...colocatedHooks
+  },
   dom: {
     onBeforeElUpdated(from, to) {
       if (from && from._x_datStack) {
