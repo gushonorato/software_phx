@@ -38,6 +38,9 @@ defmodule SoftwarePhxWeb.HomeLive do
     ~H"""
     <Layouts.app flash={@flash}>
       <.hero slides={@slides} />
+      <.section_solutions />
+      <.section_testimonials />
+      <.section_events />
     </Layouts.app>
     """
   end
@@ -149,6 +152,83 @@ defmodule SoftwarePhxWeb.HomeLive do
           </button>
         </template>
       </div>
+    </div>
+    """
+  end
+
+  defp section_solutions(assigns) do
+    ~H"""
+    <div class="container mx-auto sm:px-6 lg:px-8 mt-18">
+      <.section_heading>
+        <:badge>Além de produtos</:badge>
+        <:heading>Soluções sob medida para as necessidades da sua empresa.</:heading>
+        <:description>
+          Soluções completas para a sua empresa que vão além de aquisição de produtos
+        </:description>
+      </.section_heading>
+    </div>
+    """
+  end
+
+  defp section_testimonials(assigns) do
+    ~H"""
+    <div class="container mx-auto sm:px-6 lg:px-8 mt-18">
+      <.section_heading>
+        <:badge>{gettext("Cases reais")}</:badge>
+        <:heading>{gettext("Histórias reais de sucesso impulsionadas por nós")}</:heading>
+        <:description>
+          {gettext(
+            "Descubra ajudamos empresas a superar desafios, otimizar processos e alcançar resultados excepcionais."
+          )}
+        </:description>
+      </.section_heading>
+    </div>
+    """
+  end
+
+  defp section_events(assigns) do
+    ~H"""
+    <div class="container mx-auto sm:px-6 lg:px-8 mt-18">
+      <.section_heading>
+        <:badge>{gettext("Acompanhe nossas atividades")}</:badge>
+        <:heading>{gettext("Eventos")}</:heading>
+        <:description>
+          {gettext(
+            "AcomAcompanhe nossas palestras, workshops e feiras, e descubra como estamos contribuindo para o setor e se conectando com nossos clientes e parceiros."
+          )}
+        </:description>
+      </.section_heading>
+    </div>
+    """
+  end
+
+  slot :badge, doc: "Badge content (optional)"
+  slot :heading, required: true, doc: "Main heading content"
+  slot :description, required: true, doc: "Description content"
+
+  defp section_heading(assigns) do
+    ~H"""
+    <div class="flex flex-col items-center gap-4 text-center max-w-xl mx-auto">
+      <%!-- Badge with orange dot and white text --%>
+      <div
+        :if={@badge != []}
+        class="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-gray-700 to-gray-900 px-4 py-0.5"
+      >
+        <span class="h-2 w-2 rounded-full bg-brand"></span>
+        <span class="text-sm font-medium text-white">
+          {render_slot(@badge)}
+        </span>
+      </div>
+
+      <%!-- Main heading in orange --%>
+      <h2 class="text-xl md:text-2xl lg:text-3xl font-medium text-brand leading-tight">
+        {render_slot(@heading)}
+      </h2>
+
+      <%!-- Description paragraph in dark gray --%>
+      <p class="text-base md:text-lg text-neutral-500 max-w-2xl">
+        {render_slot(@description)}
+      </p>
     </div>
     """
   end
