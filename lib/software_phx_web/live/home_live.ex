@@ -65,15 +65,28 @@ defmodule SoftwarePhxWeb.HomeLive do
     }
   ]
 
+  @clients [
+    %{logo: "/images/home_live/clients/bradesco-logo.png", alt: "Bradesco"},
+    %{logo: "/images/home_live/clients/uninove-logo.png", alt: "Uninove"},
+    %{logo: "/images/home_live/clients/usp-logo.png", alt: "USP"},
+    %{logo: "/images/home_live/clients/unicamp-logo.png", alt: "Unicamp"},
+    %{logo: "/images/home_live/clients/basf-logo.png", alt: "BASF"},
+    %{logo: "/images/home_live/clients/cemig-logo.png", alt: "Cemig"},
+    %{logo: "/images/home_live/clients/petrobras-logo.png", alt: "Petrobras"},
+    %{logo: "/images/home_live/clients/vale-logo.png", alt: "Vale"},
+    %{logo: "/images/home_live/clients/furnas-logo.png", alt: "Furnas"}
+  ]
+
   def render(assigns) do
     assigns = assign(assigns, :slides, @slides)
     assigns = assign(assigns, :testimonials, @testimonials)
+    assigns = assign(assigns, :clients, @clients)
 
     ~H"""
     <Layouts.app flash={@flash}>
       <.hero slides={@slides} />
       <.section_solutions />
-      <.section_testimonials testimonials={@testimonials} />
+      <.section_cases testimonials={@testimonials} clients={@clients} />
       <.section_events />
     </Layouts.app>
     """
@@ -204,46 +217,53 @@ defmodule SoftwarePhxWeb.HomeLive do
     """
   end
 
-  defp section_testimonials(assigns) do
+  defp section_cases(assigns) do
     ~H"""
     <div class="container mx-auto sm:px-6 lg:px-8 mt-18">
-      <.section_heading>
-        <:badge>{gettext("Cases reais")}</:badge>
-        <:heading>{gettext("Histórias reais de sucesso impulsionadas por nós")}</:heading>
-        <:description>
-          {gettext(
-            "Descubra ajudamos empresas a superar desafios, otimizar processos e alcançar resultados excepcionais."
-          )}
-        </:description>
-      </.section_heading>
+      <.section_testimonials testimonials={@testimonials} />
+      <.section_clients clients={@clients} />
+    </div>
+    """
+  end
 
-      <div
-        id="testimonials-carousel"
-        class="swiper testimonials-swiper mt-12"
-        phx-hook=".SwiperTestimonials"
-        phx-update="ignore"
-      >
-        <div class="swiper-wrapper">
-          <%= for testimonial <- @testimonials do %>
-            <div class="swiper-slide">
-              <div class="bg-white rounded-lg border border-gray-200 shadow p-6 md:p-8 h-full flex flex-col">
-                <p class="text-gray-500 text-sm mb-6 flex-grow">
-                  {testimonial.text}
+  defp section_testimonials(assigns) do
+    ~H"""
+    <.section_heading>
+      <:badge>{gettext("Cases reais")}</:badge>
+      <:heading>{gettext("Histórias reais de sucesso impulsionadas por nós")}</:heading>
+      <:description>
+        {gettext(
+          "Descubra ajudamos empresas a superar desafios, otimizar processos e alcançar resultados excepcionais."
+        )}
+      </:description>
+    </.section_heading>
+
+    <div
+      id="testimonials-carousel"
+      class="swiper testimonials-swiper mt-12"
+      phx-hook=".SwiperTestimonials"
+      phx-update="ignore"
+    >
+      <div class="swiper-wrapper">
+        <%= for testimonial <- @testimonials do %>
+          <div class="swiper-slide">
+            <div class="bg-white rounded-lg border border-gray-200 shadow p-6 md:p-8 h-full flex flex-col">
+              <p class="text-gray-500 text-sm mb-6 flex-grow">
+                {testimonial.text}
+              </p>
+              <div>
+                <p class="font-semibold text-gray-900 text-sm mb-1">
+                  {testimonial.name}
                 </p>
-                <div>
-                  <p class="font-semibold text-gray-900 text-sm mb-1">
-                    {testimonial.name}
-                  </p>
-                  <p class="text-gray-500 text-sm">
-                    {testimonial.title}
-                  </p>
-                </div>
+                <p class="text-gray-500 text-sm">
+                  {testimonial.title}
+                </p>
               </div>
             </div>
-          <% end %>
-        </div>
-        <div class="swiper-pagination mt-8"></div>
+          </div>
+        <% end %>
       </div>
+      <div class="swiper-pagination mt-8"></div>
     </div>
 
     <script :type={Phoenix.LiveView.ColocatedHook} name=".SwiperTestimonials">
@@ -270,12 +290,12 @@ defmodule SoftwarePhxWeb.HomeLive do
             breakpoints: {
               640: {
                 slidesPerView: 2.2,
-                slidesPerGroup: 2,
+                slidesPerGroup: 1,
                 spaceBetween: 24
               },
               1024: {
                 slidesPerView: 3.2,
-                slidesPerGroup: 3,
+                slidesPerGroup: 1,
                 spaceBetween: 32
               }
             }
@@ -293,6 +313,86 @@ defmodule SoftwarePhxWeb.HomeLive do
         }
       }
     </script>
+    """
+  end
+
+  defp section_clients(assigns) do
+    ~H"""
+    <div class="mt-18">
+      <h2 class="text-center text-xl md:text-2xl font-semibold text-neutral-800 mb-8">
+        Simplificando processos para mais de 5.000 empresas
+      </h2>
+
+      <div
+        id="clients-carousel"
+        class="swiper clients-swiper"
+        phx-hook=".SwiperClients"
+        phx-update="ignore"
+      >
+        <div class="swiper-wrapper">
+          <%= for client <- @clients do %>
+            <div class="swiper-slide">
+              <div class="flex items-center justify-center h-12 px-4">
+                <img
+                  src={client.logo}
+                  alt={client.alt}
+                  class="max-h-12 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100"
+                />
+              </div>
+            </div>
+          <% end %>
+        </div>
+        <div class="swiper-pagination mt-8"></div>
+      </div>
+
+      <script :type={Phoenix.LiveView.ColocatedHook} name=".SwiperClients">
+        import Swiper from "swiper"
+        import { Pagination, Autoplay } from "swiper/modules"
+
+        export default {
+          mounted() {
+            this.swiper = new Swiper(this.el, {
+              modules: [Pagination, Autoplay],
+              slidesPerView: 1,
+              slidesPerGroup: 1,
+              spaceBetween: 24,
+              centeredSlides: false,
+              autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true
+              },
+              pagination: {
+                el: this.el.querySelector(".swiper-pagination"),
+                clickable: true
+              },
+              breakpoints: {
+                640: {
+                  slidesPerView: 3,
+                  slidesPerGroup: 1,
+                  spaceBetween: 32
+                },
+                1024: {
+                  slidesPerView: 5,
+                  slidesPerGroup: 1,
+                  spaceBetween: 40
+                }
+              }
+            })
+          },
+          updated() {
+            if (this.swiper) {
+              this.swiper.update()
+            }
+          },
+          destroyed() {
+            if (this.swiper) {
+              this.swiper.destroy(true, true)
+            }
+          }
+        }
+      </script>
+    </div>
     """
   end
 

@@ -73,4 +73,44 @@
   height: 12px;
 }
 
+/* Custom Swiper clients styling */
+.clients-swiper {
+  padding-bottom: 2rem;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.clients-swiper .swiper-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clients-swiper .swiper-pagination {
+  position: relative;
+  bottom: 0;
+  margin-top: 2rem;
+}
+
+.clients-swiper .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background: rgba(242, 108, 13, 0.3);
+  opacity: 1;
+  transition: all 0.3s ease;
+  margin: 0 4px;
+}
+
+.clients-swiper .swiper-pagination-bullet-active {
+  background: #f26c0d;
+  width: 12px;
+  height: 12px;
+}
+
+.clients-swiper .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  background: #f26c0d;
+  width: 12px;
+  height: 12px;
+}
+
 /* This file is for your main application CSS */
