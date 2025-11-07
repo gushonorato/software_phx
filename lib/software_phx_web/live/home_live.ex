@@ -77,17 +77,39 @@ defmodule SoftwarePhxWeb.HomeLive do
     %{logo: "/images/home_live/clients/furnas-logo.png", alt: "Furnas"}
   ]
 
+  @events [
+    %{
+      date: NaiveDateTime.local_now(),
+      title: "Evento | Minitab Exchange Brasil 2025",
+      description:
+        "Participe do Minitab Exchange Brasil 2025, um evento exclusivo para profissionais e entusiastas da análise estatística! Conheça tendências, casos reais e as novidades do Minitab em um dia repleto de conteúdo e networking."
+    },
+    %{
+      date: NaiveDateTime.local_now(),
+      title: "Articulate 360 Brasil 2025",
+      description:
+        "Vem aí a segunda edição do maior encontro presencial de design instrucional do Brasil: o Articulate 360 Brasil 2025! Endereço: Avenida Paulista, 2064 – Mezanino (Auditório Edifício Paulista)"
+    },
+    %{
+      date: NaiveDateTime.local_now(),
+      title: "Visual Suite 2.0 e todas as suas soluções",
+      description:
+        "Em nosso próximo webinar, vamos apresentar o Visual Suite 2.0 e todas as suas funcionalidades. Descubra como explorar todo o potencial da plataforma, otimizar sua produção com o Canva e ainda garantir seu certificado de participação."
+    }
+  ]
+
   def render(assigns) do
     assigns = assign(assigns, :slides, @slides)
     assigns = assign(assigns, :testimonials, @testimonials)
     assigns = assign(assigns, :clients, @clients)
+    assigns = assign(assigns, :events, @events)
 
     ~H"""
     <Layouts.app flash={@flash}>
       <.hero slides={@slides} />
       <.section_solutions />
       <.section_cases testimonials={@testimonials} clients={@clients} />
-      <.section_events />
+      <.section_events events={@events} />
     </Layouts.app>
     """
   end
@@ -107,27 +129,27 @@ defmodule SoftwarePhxWeb.HomeLive do
     <!-- previous button -->
       <button
         type="button"
-        class="absolute left-5 top-1/2 z-20 flex rounded-full -translate-y-1/2 items-center justify-center bg-white/40 p-2 text-neutral-600 transition hover:bg-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black active:outline-offset-0 dark:bg-neutral-950/40 dark:text-neutral-300 dark:hover:bg-neutral-950/60 dark:focus-visible:outline-white"
+        class="absolute left-5 top-1/2 z-20 flex rounded-full -translate-y-1/2 items-center justify-center bg-white/40 p-2 text-neutral-900 transition hover:bg-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black active:outline-offset-0"
         aria-label="previous slide"
         x-on:click="previous(); setAutoplayIntervalTime(autoplayIntervalTime)"
       >
-        <.icon name="hero-chevron-left" class="size-5 md:size-6 pr-0.5" />
+        <.icon name="ri-arrow-left-s-line" class="size-5 md:size-6 pr-0.5" />
       </button>
       
     <!-- next button -->
       <button
         type="button"
-        class="absolute right-5 top-1/2 z-20 flex rounded-full -translate-y-1/2 items-center justify-center bg-white/40 p-2 text-neutral-600 transition hover:bg-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black active:outline-offset-0 dark:bg-neutral-950/40 dark:text-neutral-300 dark:hover:bg-neutral-950/60 dark:focus-visible:outline-white"
+        class="absolute right-5 top-1/2 z-20 flex rounded-full -translate-y-1/2 items-center justify-center bg-white/40 p-2 text-neutral-900 transition hover:bg-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black active:outline-offset-0"
         aria-label="next slide"
         x-on:click="next(); setAutoplayIntervalTime(autoplayIntervalTime)"
       >
-        <.icon name="hero-chevron-right" class="size-5 md:size-6 pl-0.5" />
+        <.icon name="ri-arrow-right-s-line" class="size-5 md:size-6 pl-0.5" />
       </button>
       
     <!-- Pause/Play Button -->
       <button
         type="button"
-        class="absolute bottom-5 right-5 z-20 rounded-full text-neutral-300 opacity-50 transition hover:opacity-80 focus-visible:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:outline-offset-0"
+        class="absolute bottom-5 right-5 z-20 rounded-full text-neutral-200 opacity-50 transition hover:opacity-80 focus-visible:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:outline-offset-0"
         aria-label="pause carousel"
         x-on:click="(isPaused = !isPaused), setAutoplayIntervalTime(autoplayIntervalTime)"
         x-bind:aria-pressed="isPaused"
@@ -150,8 +172,7 @@ defmodule SoftwarePhxWeb.HomeLive do
             class="absolute inset-0 h-full"
             x-transition.opacity.duration.1000ms
           >
-            
-    <!-- Title and description -->
+            <!-- Title and description -->
             <div class="lg:px-32 lg:py-14 absolute inset-0 z-10 flex flex-col items-center justify-start gap-2 bg-linear-to-t from-neutral-950/85 to-transparent px-16 py-12 text-center gap-y-8">
               <h3
                 class="w-full lg:w-[80%] text-balance text-2xl lg:text-6xl font-bold text-white"
@@ -176,7 +197,7 @@ defmodule SoftwarePhxWeb.HomeLive do
             </div>
 
             <img
-              class="absolute w-full h-full inset-0 object-cover text-neutral-600 dark:text-neutral-300"
+              class="absolute w-full h-full inset-0 object-cover text-neutral-600"
               x-bind:src="slide.img_src"
               x-bind:alt="slide.img_alt"
             />
@@ -398,7 +419,7 @@ defmodule SoftwarePhxWeb.HomeLive do
 
   defp section_events(assigns) do
     ~H"""
-    <div class="container mx-auto sm:px-6 lg:px-8 mt-18">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 mt-18">
       <.section_heading>
         <:badge>{gettext("Acompanhe nossas atividades")}</:badge>
         <:heading>{gettext("Eventos")}</:heading>
@@ -408,7 +429,49 @@ defmodule SoftwarePhxWeb.HomeLive do
           )}
         </:description>
       </.section_heading>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-12">
+        <%= for event <- @events do %>
+          <.event_card event={event} />
+        <% end %>
+      </div>
     </div>
+    """
+  end
+
+  defp event_card(assigns) do
+    ~H"""
+    <article class="group flex rounded-lg shadow flex-col overflow-hidden border border-neutral-300 bg-neutral-50 text-neutral-600">
+      <div class="h-44 md:h-64 overflow-hidden">
+        <img
+          src="https://penguinui.s3.amazonaws.com/component-assets/card-img-1.webp"
+          class="object-cover transition duration-700 ease-out group-hover:scale-105"
+          alt="a penguin robot talking with a human"
+        />
+      </div>
+
+      <div class="flex flex-col gap-4 p-6 flex-1">
+        <span class="text-sm font-medium text-brand flex items-center gap-2">
+          <.icon name="ri-calendar-2-fill" class="size-4" /> {@event.date}
+        </span>
+        <h3
+          class="text-balance text font-medium text-neutral-900"
+          aria-describedby="featureDescription"
+        >
+          {@event.title}
+        </h3>
+        <p id="featureDescription" class="text-pretty text-sm text-neutral-500">
+          {@event.description}
+        </p>
+      </div>
+      <div class="pb-6 px-6 flex-none flex items-start">
+        <a
+          href="#"
+          class="flex items-center gap-2 justify-center whitespace-nowrap bg-transparent rounded text-brand border border-brand px-4 py-2 text-sm font-medium tracking-wide transition hover:opacity-75 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:opacity-100 active:outline-offset-0 disabled:opacity-75 disabled:cursor-not-allowed"
+        >
+          {gettext("Saber mais")} <.icon name="ri-arrow-right-up-long-line" class="size-4" />
+        </a>
+      </div>
+    </article>
     """
   end
 
@@ -418,7 +481,7 @@ defmodule SoftwarePhxWeb.HomeLive do
 
   defp section_heading(assigns) do
     ~H"""
-    <div class="flex flex-col items-center gap-4 text-center max-w-xl mx-auto">
+    <div class="flex flex-col items-center gap-6 text-center max-w-xl mx-auto">
       <%!-- Badge with orange dot and white text --%>
       <div
         :if={@badge != []}
