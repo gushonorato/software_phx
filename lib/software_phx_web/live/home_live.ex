@@ -112,6 +112,7 @@ defmodule SoftwarePhxWeb.HomeLive do
         <.section_cases testimonials={@testimonials} clients={@clients} />
         <.section_events events={@events} />
         <.section_software_guide />
+        <.section_newsletter />
       </div>
     </Layouts.app>
     """
@@ -511,6 +512,64 @@ defmodule SoftwarePhxWeb.HomeLive do
       <span class="text-sm font-medium text-white">
         {render_slot(@inner_block)}
       </span>
+    </div>
+    """
+  end
+
+  attr :form, :any, required: true, doc: "Newsletter form"
+
+  defp section_newsletter(assigns) do
+    ~H"""
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 mt-18 mb-18">
+      <div class="relative overflow-hidden rounded-2xl bg-[#222222] flex flex-col lg:flex-row bg-[url(/images/home_live/newsletter.png)] bg-cover bg-right-top">
+        <%!-- Left Section - Content and Form --%>
+        <div class="flex-1 p-8 lg:p-10 xl:p-12 relative z-10">
+          <div class="flex flex-col gap-6 max-w-2xl">
+            <%!-- Badge --%>
+            <div class="inline-flex items-center gap-2 rounded-full bg-white border border-gray-200 px-4 py-0.5 w-fit">
+              <span class="h-2 w-2 rounded-full bg-brand"></span>
+              <span class="text-sm font-medium text-gray-900">Software.com.br</span>
+            </div>
+
+            <%!-- Title --%>
+            <h2 class="text-xl lg:text-2xl xl:text-3xl font-medium text-white tracking-wider">
+              Fique Atualizado com a Software.com.br
+            </h2>
+
+            <%!-- Description --%>
+            <p class="text-base lg:text-lg text-gray-300 leading-relaxed">
+              Inscreva-se na nossa newsletter e seja o primeiro a aproveitar tudo o que temos a oferecer!
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <div class="flex-1">
+                <input
+                  type="text"
+                  id="newsletter-email"
+                  label="Seu melhor e-mail"
+                  placeholder="Exemplo@email.com"
+                  class="w-full px-3 py-2 sm:px-4 sm:py-3 rounded-lg bg-white text-gray-900 placeholder-gray-400 border-0 focus:ring-2 focus:ring-brand focus:outline-none text-lg shadow-sm"
+                  error_class="border-red-500 focus:border-red-500 focus:ring-red-500"
+                />
+              </div>
+              <div class="flex items-center sm:items-start">
+                <button
+                  type="submit"
+                  class="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-3 rounded-lg text-[#fafafa] hover:brightness-105 bg-[#ff6a00] border border-[#ff6a00] bg-gradient-to-b from-[rgba(255,255,255,0.14)] text-lg to-transparent font-semibold tracking-wider"
+                >
+                  <span>Enviar</span>
+                  <.icon name="ri-arrow-right-line" class="size-5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <%!-- Right Section - Decorative Graphic --%>
+        <div class="lg:w-1/3 xl:w-2/5 relative overflow-hidden">
+          <div class="absolute inset-0 newsletter-sunburst"></div>
+        </div>
+      </div>
     </div>
     """
   end
