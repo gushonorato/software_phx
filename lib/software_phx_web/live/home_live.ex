@@ -106,10 +106,13 @@ defmodule SoftwarePhxWeb.HomeLive do
 
     ~H"""
     <Layouts.app flash={@flash}>
-      <.hero slides={@slides} />
-      <.section_solutions />
-      <.section_cases testimonials={@testimonials} clients={@clients} />
-      <.section_events events={@events} />
+      <div class="bg-gray-50">
+        <.hero slides={@slides} />
+        <.section_solutions />
+        <.section_cases testimonials={@testimonials} clients={@clients} />
+        <.section_events events={@events} />
+        <.section_software_guide />
+      </div>
     </Layouts.app>
     """
   end
@@ -482,16 +485,9 @@ defmodule SoftwarePhxWeb.HomeLive do
   defp section_heading(assigns) do
     ~H"""
     <div class="flex flex-col items-center gap-6 text-center max-w-xl mx-auto">
-      <%!-- Badge with orange dot and white text --%>
-      <div
-        :if={@badge != []}
-        class="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-gray-700 to-gray-900 px-4 py-0.5"
-      >
-        <span class="h-2 w-2 rounded-full bg-brand"></span>
-        <span class="text-sm font-medium text-white">
-          {render_slot(@badge)}
-        </span>
-      </div>
+      <.black_badge :if={@badge != []}>
+        {render_slot(@badge)}
+      </.black_badge>
 
       <%!-- Main heading in orange --%>
       <h2 class="text-xl md:text-2xl lg:text-3xl font-medium text-brand leading-tight">
@@ -502,6 +498,110 @@ defmodule SoftwarePhxWeb.HomeLive do
       <p class="text-base md:text-lg text-neutral-500 max-w-2xl">
         {render_slot(@description)}
       </p>
+    </div>
+    """
+  end
+
+  slot :inner_block, required: true, doc: "Badge text content"
+
+  defp black_badge(assigns) do
+    ~H"""
+    <div class="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-gray-700 to-gray-900 px-4 py-0.5">
+      <span class="h-2 w-2 rounded-full bg-brand"></span>
+      <span class="text-sm font-medium text-white">
+        {render_slot(@inner_block)}
+      </span>
+    </div>
+    """
+  end
+
+  attr :poster_image, :string, default: "/images/software_guide/poster-2025.jpg"
+
+  defp section_software_guide(assigns) do
+    ~H"""
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 mt-18">
+      <div class="bg-white rounded-xl shadow border border-gray-200 overflow-hidden flex flex-col-reverse sm:flex-col lg:flex-row">
+        <%!-- Left Section - Content --%>
+        <div class="flex-1 p-8 lg:p-10 xl:p-12 flex flex-col">
+          <div class="flex flex-col gap-4 items-start">
+            <.black_badge>Nosso guia</.black_badge>
+
+            <%!-- Main Heading --%>
+            <h2 class="lg:text-3xl font-medium text-gray-900 leading-tight">
+              Conheça o guia Software.com.br 2025
+            </h2>
+
+            <%!-- Subtitle --%>
+            <p class=" text-gray-500 leading-relaxed">
+              {gettext("Os melhores softwares para todos os segmentos do mercado")}
+            </p>
+
+            <%!-- Manufacturers Count --%>
+            <p class="text-lg lg:text-xl text-gray-500 mt-4">
+              {gettext("Mais de 10.000 Fabricantes")}
+            </p>
+
+            <%!-- Divider --%>
+            <div class="w-full h-px bg-gray-200 my-1"></div>
+
+            <%!-- AI Paragraphs --%>
+            <p class="text-lg text-gray-900 leading-relaxed">
+              {gettext(
+                "Como a inteligência artificial tem feito parte das mais diversas soluções em nosso dia a dia."
+              )}
+            </p>
+
+            <p class="text-gray-500 leading-relaxed">
+              {gettext(
+                "Saiba como as soluções tecnológicas mais recentes promovem a inovação e modernizam o ambiente de trabalho."
+              )}
+            </p>
+
+            <%!-- E-book Button --%>
+            <a
+              href="https://drive.google.com/file/d/1FKvUrqUZejSZ8GVDYnOO4Jkd2pTLF1r0/view?usp=drive_link"
+              target="_blank"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border-1 border-brand bg-white text-brand font-semibold text-sm lg:text-base hover:bg-brand hover:text-white transition-colors duration-200 w-fit mt-2"
+            >
+              <span>Abrir e-book</span>
+              <.icon name="ri-arrow-right-up-long-line" class="size-4" />
+            </a>
+
+            <%!-- Social Media Section --%>
+            <div class="flex flex-col gap-3 mt-6">
+              <p class="text-sm lg:text-base text-gray-900 font-medium">
+                Confira nossas redes sociais
+              </p>
+
+              <div class="flex items-center gap-4 text-brand">
+                <a href="https://www.facebook.com/Software.com.br.1" target="_blank">
+                  <.icon name="ri-facebook-circle-fill" class="size-8" />
+                </a>
+                <a href="https://www.instagram.com/software.com.br/" target="_blank">
+                  <.icon name="ri-instagram-fill" class="size-8" />
+                </a>
+                <a href="https://www.linkedin.com/company/software-tecnologia/" target="_blank">
+                  <.icon name="ri-linkedin-box-fill" class="size-8" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <%!-- Right Section - Poster Image --%>
+        <div class="lg:w-1/2 xl:w-1/3 flex-shrink-0 lg:min-h-[500px]">
+          <a
+            href="https://drive.google.com/file/d/1FKvUrqUZejSZ8GVDYnOO4Jkd2pTLF1r0/view?usp=drive_link"
+            target="_blank"
+          >
+            <img
+              src={~p"/images/home_live/capa.jpg"}
+              alt="Guia SOFTWARE 2025 - 14ª edição"
+              class="w-full h-full min-h-[400px] lg:min-h-[500px] object-cover"
+            />
+          </a>
+        </div>
+      </div>
     </div>
     """
   end
