@@ -64,9 +64,7 @@ defmodule SoftwarePhxWeb.Layouts do
       </nav>
       <div class="border-t border-[#3d3d3d]">
         <div class="flex items-center justify-between container mx-auto sm:px-6 lg:px-8 py-4">
-          <div class="bg-gray-200 w-[160px] h-[57px] flex items-center justify-center">
-            software.com.br
-          </div>
+          <.logo />
           <nav>
             <ul class="flex gap-8 text-[#fefefe]">
               <li>
@@ -115,9 +113,325 @@ defmodule SoftwarePhxWeb.Layouts do
 
   defp footer(assigns) do
     ~H"""
-    <footer class="container mx-auto sm:px-6 lg:px-8">
-      <!-- Content goes here -->
+    <footer class="bg-[#1F1F1F] text-white">
+      <div class="container mx-auto sm:px-6 lg:px-8 py-12">
+        <%!-- Main Footer Columns --%>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <%!-- Produtos Column --%>
+          <div>
+            <h2 class="text-brand mb-4">{gettext("Produtos")}</h2>
+            <ul class="space-y-2 text-sm text-[#b2b2b2]">
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Análise de Dados")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Backup e Recovery")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("Cibersegurança")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("DevOps")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Gestão de Documentos")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("Mac")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("Planejamento")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Rede e Monitoramento")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("UX")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Arquitetura e Engenharia")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Banco de Dados e Virtualização")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Componentes de Programação")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Gerenciamento de Projetos e Colaboração")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Inteligência Artificial")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("Multimídia")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("Produtividade")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("Utilitários")}</a>
+              </li>
+            </ul>
+          </div>
+
+          <%!-- Serviços Column --%>
+          <div>
+            <h2 class="text-brand mb-4">{gettext("Serviços")}</h2>
+            <ul class="space-y-2 text-sm text-[#b2b2b2]">
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Licenciamento de software e contrato guarda-chuva")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Gestão de Projetos e ITSM")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("DevSecOps")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Análise de Dados")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Infraestrutura e Cybersegurança")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("Autoria e LMS")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Desenvolvimento low code, soluções e integrações via APIs")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Colaboração & Design")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Engenharia & GIS")}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <%!-- Navegação Column --%>
+          <div>
+            <h2 class="text-brand mb-4">{gettext("Navegação")}</h2>
+            <ul class="space-y-2 text-sm text-[#b2b2b2]">
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("Home")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("Quem somos")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("Blog")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Seja um parceiro")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Seja uma revenda")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Faça um orçamento")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("Fale conosco")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("Contato")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("Eventos")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("Fabricantes")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Cases de sucesso")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("Imprensa")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Ética e Compliance")}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <%!-- Termos e políticas Column --%>
+          <div>
+            <h2 class="text-brand mb-4">{gettext("Termos e políticas")}</h2>
+            <ul class="space-y-2 text-sm text-[#b2b2b2]">
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("Termos de uso")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Política de privacidade")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Trocas e devoluções")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("Corporativo")}</a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Órgãos públicos")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">
+                  {gettext("Instituições de ensino")}
+                </a>
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition-colors">{gettext("Revendas")}</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <%!-- Divider --%>
+        <div class="border-t border-[#666] my-8"></div>
+
+        <%!-- Contact Information Section --%>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+          <%!-- Contato --%>
+          <div>
+            <h2 class="text-brand mb-4">{gettext("Contato")}</h2>
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <div class="text-gray-400 mt-1">
+                  <.icon name="ri-phone-line" class="size-5" />
+                </div>
+                <a
+                  href="tel:+551136658550"
+                  class="text-sm text-[#b2b2b2] hover:text-white transition-colors"
+                >
+                  +55 (11) 3665-8550
+                </a>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="text-gray-400 mt-1">
+                  <.icon name="ri-mail-line" class="size-5" />
+                </div>
+                <a
+                  href="mailto:contato@software.com.br"
+                  class="text-sm text-[#b2b2b2] hover:text-white transition-colors"
+                >
+                  contato@software.com.br
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <%!-- Horário de atendimento --%>
+          <div>
+            <h2 class="text-brand mb-4">{gettext("Horário de atendimento")}</h2>
+            <div class="flex items-start gap-3">
+              <div class="text-gray-400 mt-1">
+                <.icon name="ri-time-line" class="size-5" />
+              </div>
+              <p class="text-sm text-[#b2b2b2]">
+                {gettext("Segunda à Sexta-feira das")}<br /> 08:00 {gettext("às")} 19:00
+              </p>
+            </div>
+          </div>
+
+          <%!-- Endereço --%>
+          <div>
+            <h2 class="text-brand mb-4">{gettext("Endereço")}</h2>
+            <div class="flex items-start gap-3">
+              <div class="text-gray-400 mt-1">
+                <.icon name="ri-map-pin-line" class="size-5" />
+              </div>
+              <p class="text-sm text-[#b2b2b2]">
+                {gettext("Avenida Paulista, 2064 - 7º Andar - Bloco B -")}
+                {gettext("Bela Vista - São Paulo/SP - CEP 01310-928")}
+              </p>
+            </div>
+          </div>
+
+          <%!-- Certifications --%>
+          <div class="flex items-center gap-2">
+            <img
+              src={~p"/images/abes.png"}
+              alt="Certificado ABES"
+              class="h-20 w-auto"
+            />
+            <img
+              src={~p"/images/duns.png"}
+              alt="Certificado Dun & Bradstreet"
+              class="h-20 w-auto"
+            />
+          </div>
+        </div>
+
+        <%!-- Divider --%>
+        <div class="border-t border-[#666] my-8"></div>
+
+        <%!-- Bottom Section --%>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <.logo />
+          </div>
+          <p class="text-sm text-[#b2b2b2] text-center md:text-left">
+            {gettext(
+              "Copyright © Software.com.br Tecnologia e Consultoria Ltda 2007-2025 – Todos os direitos reservados. CNPJ: 09.240.519/0001-11"
+            )}
+          </p>
+        </div>
+      </div>
     </footer>
+    """
+  end
+
+  defp logo(assigns) do
+    ~H"""
+    <img src={~p"/images/logo-software.png"} alt="Logo software.com.br" class="w-[180px] h-[64px]" />
     """
   end
 
